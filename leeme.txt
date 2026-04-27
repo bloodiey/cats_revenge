@@ -1,0 +1,2 @@
+Si cuando ejecuta desde game.py no funciona quiza deba ejecutarse desde jugar.bat ya que hace el procedimiento
+previo para poder ejecutar el juego en su equipo
