@@ -293,553 +293,6 @@ class Animation:
         """Cambiar dinamicamente si la animación debe buclear."""
         self.loop = bool(loop)
 
-# Clase Base del enemigo, Servirá para crear diferentes tipos de enemigos con distintas animaciones y stats
-"""
-⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-
-Clase enemigo: Esta clase es la base de todos los enemigos, aquí se definen las funciones de movimiento, daño, salud, animaciones y demás cosas que comparten todos los enemigos, luego se extiende esta clase para crear diferentes tipos de enemigos con distintas animaciones y stats
-"""
-class Enemy(pygame.sprite.Sprite):
-    PosX: float
-    PosY: float
-    animSpeed: float
-    characterfile = str("")
-    """
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-        Enemies es un atributo de clase donde se guardaran todos los enemigos
-    """
-    Enemies = []
-    def __init__(self,characterfile,Posx=float(0),Posy=float(0),animSpeed=1,MaxHealth=100,Damage=10):
-        self.characterfile = characterfile + ".json"
-        self.sheet = AsepriteSheet(self.characterfile)
-        super().__init__()
-        self.anim = self.sheet.get_animation("Idle")
-        self.anim.update(0)
-        self.ismoving = False
-        self.PosX = Posx
-        self.PosY = Posy
-        self.frame = self.anim.current_frame()
-        self.animSpeed = animSpeed
-        self.__MaxHealth__ = MaxHealth
-        self.health = MaxHealth
-        self.Damage = Damage
-        self.switchanime = True
-        self.shade = AsepriteSheet("assets/images/Shade.json")
-        self.height = 0 
-        self.vspeed = 0
-        self.is_attacking = False
-        self.stoppedattacking = True
-        self.last_dirx = 1
-        self.mirror = False
-        self.shadeanim = self.shade.get_animation("Idle", flip_x=self.mirror, loop=True)
-        self.shadeframe = self.shadeanim.current_frame()
-        self.punch_cooldown = 0
-        self.isDead = False
-        self.deadAnimTimer = 0
-        self.isDamaged = False
-        self.isDamagedTimer = 0
-        
-        
-        Enemy.Enemies.append(self)
-    def getMaxHealth(self):
-        return self.__MaxHealth__
-    def move(self,dx,dy):
-        self.PosX += dx
-        self.PosY += dy
-    def damage(self, amount):
-        self.isDamaged = True
-        self.isDamagedTimer = 0.5
-        if self.isDead == False:
-            self.health -= amount
-            if self.health < 0:
-                self.health = 0
-    def process(self):
-        """
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-        Esta función es la que se encarga de procesar el comportamiento del enemigo, 
-        aquí se pueden agregar las diferentes formas de moverse, atacar, recibir daño, 
-        morir, etc. dependiendo del tipo de enemigo que se quiera crear. 
-        Es importante que cada tipo de enemigo tenga su propia implementación de esta función 
-        para que puedan tener comportamientos únicos y variados.
-        """
-        raise NotImplementedError("La función process debe ser implementada por cada tipo de enemigo específico.")
-    def died(self):
-        """
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-        Esta función se llama cuando la salud del enemigo llega a 0, aquí se pueden agregar las diferentes formas de morir, 
-        como animaciones de muerte, efectos de sonido, drops de objetos, etc. dependiendo del tipo de enemigo que se quiera crear. 
-        Es importante que cada tipo de enemigo tenga su propia implementación de esta función para que puedan tener muertes únicas y variadas.
-        """
-        raise NotImplementedError("La función died debe ser implementada por cada tipo de enemigo específico.")
-        
-"""
-    ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-
-    Clase soldado, extiende enemigo este sigue al jugador y ataca con un golpe de puño, tiene menos vida que el jugador pero es mas rapido, no tiene animacion de salto ni nada por el estilo, solo caminar, atacar y estar idle
-"""
-class Soildier(Enemy):
-
-    def __init__(self,Posx=0,Posy=0):
-        global jt
-        super().__init__("assets/images/characters/enemy/Soldier",Posx,Posy, 64, 75, 10+jt)
-        self.vspeed = -100
-        self.height = 256
-    def process(self, dt, player: Player):
-        if player.isDead == False:
-            self.punch_cooldown = max(0, self.punch_cooldown - dt)
-            # Seguir Jugador
-            dx = player.PosX - self.PosX
-            dy = player.PosY - self.PosY
-            dist = (dx**2 + dy**2)**0.5
-            if dist > 0:
-                # Direccion
-                dx /= dist
-                dy /= dist
-                speed = 30  # soldier speed
-                self.move(dx * speed * dt, dy * speed * dt)
-                self.ismoving = True
-                if dx > 0:
-                    self.mirror = False
-                    self.last_dirx = 1
-                elif dx < 0:
-                    self.mirror = True
-                    self.last_dirx = -1
-            else:
-                self.ismoving = False
-        else:
-            dist = 256
-        
-        if self.isDamagedTimer > 0:
-            self.isDamagedTimer -= dt
-            self.move(dt*50*self.last_dirx*-1,0)
-        if self.isDamagedTimer <= 0:
-            self.isDamaged = False
-
-        # Detecta si el jugador está lo suficientemente cerca para atacar
-        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
-            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav")
-            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
-            self.is_attacking = True
-            self.ismoving = False
-        
-        # Aniumaciones
-        if self.is_attacking and player.isDamaged == False:
-            if self.anim.finished:
-                # Haz daño
-                if abs(self.height - player.height) <= 20:
-                    if player.is_Attacking  == False:
-                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
-                        player.damage(self.Damage)
-                self.is_attacking = False
-                self.switchanime = True
-                self.is_attacking = False
-                self.punch_cooldown = 3.0
-        elif self.ismoving:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
-                self.switchanime = False
-        else:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
-                self.switchanime = False
-        
-        # Gravedad
-        self.vspeed -= 9.81 * 10 * dt
-        self.height += self.vspeed * dt
-        if self.height < 0:
-            self.height = 0
-            self.vspeed = 0    
-        """
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-        Clase Jefe, Una clase de abstraccion que servira para definir los movimientos del jefe
-        """
-class Boss(Enemy):
-    def __init__(self,bossSheet,Posx=0,Posy=0,Health=255,Damage=25):
-
-        super().__init__(bossSheet,Posx,Posy, 64, Health, Damage)
-    @abstractmethod
-    def BossProcess(self, dt, player: Player):
-        pass
-    @abstractmethod
-    def BossProcessAlt(self, dt, player: Player):
-        pass
-    @abstractmethod
-    def OnDefeat(self, dt, player: Player):
-        pass
-
-class Car(Enemy):
-    def __init__(self,Posx=0,Posy=0,Health=pow(2,16),Damage=50):
-        self.moveVertial = True
-        self.CDTIMER = 0
-        super().__init__("assets/images/characters/enemy/spear",Posx,Posy, 64, Health, Damage)
-    def process(self, dt, player: Player):
-        self.is_attacking = True
-        
-        if player.isDead == False:
-            self.punch_cooldown = max(0, self.punch_cooldown - dt)
-            # Seguir Jugador
-            dx = player.PosX - self.PosX
-            dy = player.PosY - self.PosY
-            dist = (dx**2 + dy**2)**0.5
-        else:
-            dist = 256
-
-        
-        self.move(0,150*dt)
-        if self.switchanime == True:
-            self.anim = self.sheet.get_animation("Idle", flip_x=True)
-            self.switchanime = False
-        if(self.PosY >240):
-            Enemy.Enemies.remove(self)
-        
-        if self.is_attacking and player.isDamaged == False and self.CDTIMER < 1 and dist <= 25 and self.height == player.height:
-            # Haz daño
-            if abs(self.height - player.height) <= 1:
-                if player.is_Attacking  == False:
-                    pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
-                    player.damage(self.Damage)
-                    self.CDTIMER = 5
-        if self.CDTIMER > 0:
-            self.CDTIMER -= dt
-"""
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-       Uso de la absctraccion en una clase
-"""
-class Exterminator(Boss):
-    
-    
-
-    def __init__(self,PosX,PosY,height):
-        self.mechaDialoguedead = True
-        self.isCharging = False
-        self.chargeTimer = 0
-        self.ischargingtimer = 0
-        self.chargeCoolDown = 10
-        self.mechaDialoguedeadCd = 0
-        self.jumpTimer = 12
-        pygame.mixer.Sound("assets/sounds/mch_crush.wav").play()
-        super().__init__("assets/images/characters/enemy/metallix",PosX,PosY,2560,50)
-    def BossProcess(self, dt, player: Player):
-        if self.jumpTimer > 0:
-            self.jumpTimer -= dt 
-        if self.jumpTimer <= 0:
-            self.vspeed += 150
-            pygame.mixer.Sound("assets/sounds/mch_power.wav").play()
-            pygame.mixer.Sound("assets/sounds/mch_shoot.wav").play()
-            for _ in range(3):
-                blst = Projectile(self.PosX,self.PosY,player.PosX + random.randint(-10,10),player.PosY + random.randint(-10,10))
-                Enemy.Enemies.append(blst)
-            self.jumpTimer = 12
-        if self.punch_cooldown > 0:
-            self.punch_cooldown = max(0, self.punch_cooldown - dt)
-        if player.isDead == False:
-            # Seguir Jugador
-            dx = player.PosX - self.PosX
-            dy = player.PosY - self.PosY
-            dist = (dx**2 + dy**2)**0.5
-            if dist > 0:
-                # Direccion
-                dx /= dist
-                dy /= dist
-                if self.isCharging ==True:
-                    speed = 90  # soldier speed
-                    if self.switchanime == True:
-                        self.anim = self.sheet.get_animation("Charge Foward", flip_x=self.mirror, loop=False)
-                        pygame.mixer.Sound("assets/sounds/mch_die.wav").play()
-                        self.switchanime = False
-                    # self.is_attacking = True
-                else:
-                    speed = 30
-                self.move(dx * speed * dt, dy * speed * dt)
-                self.ismoving = True
-                if dx > 0:
-                    self.mirror = False
-                    self.last_dirx = 1
-                elif dx < 0:
-                    self.mirror = True
-                    self.last_dirx = -1
-            else:
-                self.ismoving = False
-        else:
-            dist = 256
-        if player.isDead and self.mechaDialoguedeadCd <= 0:
-            mt = random.randint(1,2)
-            if mt == 1:
-                pygame.mixer.Sound("assets/sounds/mch_laugh1.wav").play()
-            if mt == 2:
-                pygame.mixer.Sound("assets/sounds/mch_best.wav").play()
-            self.mechaDialoguedeadCd = 6
-
-            
-        if self.mechaDialoguedeadCd > 0:
-            self.mechaDialoguedeadCd -= dt
-        if self.chargeCoolDown > 0:
-            self.Damage = 37
-            self.chargeCoolDown -= dt
-        if self.chargeCoolDown <= 0:
-            self.isCharging = True
-            self.Damage = 80
-            self.chargeTimer += dt
-        if self.chargeTimer >= 5:
-            self.isCharging = False
-            self.chargeCoolDown = 10
-            self.chargeTimer = 0
-            self.switchanime = True
-        
-        if self.isDamagedTimer > 0:
-            self.isDamagedTimer -= dt
-            self.move(dt*150*self.last_dirx*-1,0)
-        if self.isDamagedTimer <= 0:
-            self.isDamaged = False
-
-        # Detecta si el jugador está lo suficientemente cerca para atacar
-        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
-            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav").play()
-            pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
-            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
-            self.animSpeed = 250
-            self.is_attacking = True
-            self.ismoving = False
-        
-        # Aniumaciones
-        if self.is_attacking and player.isDamaged == False:
-            if self.anim.finished and self.isCharging == False:
-                # Haz daño
-                if abs(self.height - player.height) <= 20:
-                    if player.is_Attacking  == False:
-                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
-                        player.damage(self.Damage)
-                self.is_attacking = False
-                self.switchanime = True
-                self.is_attacking = False
-                self.punch_cooldown = 1.5
-        elif self.ismoving:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
-                self.animSpeed = 120
-                self.switchanime = False
-        else:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
-                self.animSpeed = 120
-                self.switchanime = False
-        
-        # Gravedad
-        self.vspeed -= 9.81 * 10 * dt
-        self.height += self.vspeed * dt
-        if self.height < 0:
-            self.height = 0
-            self.vspeed = 0    
-
-        # Detecta si el jugador está lo suficientemente cerca para atacar
-        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
-            pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
-            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav").play()
-            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
-            self.animSpeed = 120
-            self.is_attacking = True
-            self.ismoving = False
-        if self.isCharging == True and self.isDamaged == False and self.punch_cooldown <= 0 and dist < 50 and player.isDamaged == False and self.isDamaged == False:
-
-            self.is_attacking = True
-            self.punch_cooldown = 3
-        
-        # Aniumaciones
-        if self.is_attacking and player.isDamaged == False:
-            if self.anim.finished:
-                # Haz daño
-                if abs(self.height - player.height) <= 20:
-                    if player.is_Attacking  == False:
-                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
-                        player.damage(self.Damage)
-                self.is_attacking = False
-                self.switchanime = True
-                self.is_attacking = False
-                self.punch_cooldown = 1.5
-        elif self.ismoving:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
-                self.switchanime = False
-        
-        else:
-            if self.switchanime:
-                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
-                self.switchanime = False
-        
-        # Gravedad
-        self.vspeed -= 9.81 * 10 * dt
-        self.height += self.vspeed * dt
-        if self.height < 0:
-            self.height = 0
-            self.vspeed = 0    
-        return super().BossProcess(dt, player)
-    def BossProcessAlt(self, dt, player: Player):
-        return super().BossProcessAlt(dt, player)
-    def process(self, dt, player: Player):
-        
-        self.BossProcess(dt, player)
-    def damage(self, amount):
-        
-        rnd = random.randint(1,3)
-        if rnd == 1:
-            pygame.mixer.Sound("assets/sounds/mch_ouch1.wav").play()
-        if rnd == 2:
-            pygame.mixer.Sound("assets/sounds/mch_ouch2.wav").play()
-        if rnd == 3:
-            pygame.mixer.Sound("assets/sounds/mch_ouch3.wav").play() 
-        # pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
-        return super().damage(amount)
-
-class Projectile(Enemy):
-    def __init__(self,PosX,PosY,ToX,ToY):
-        self.tox = ToX
-        self.toy = ToY
-        super().__init__("assets/images/characters/enemy/projectile",PosX,PosY,64,pow(2,16),25)
-    def process(self, dt, player: Player):    
-         # Seguir Jugador
-            
-            dx = self.tox - self.PosX
-            dy = self.toy - self.PosY
-            dist = (dx**2 + dy**2)**0.5
-            plrdx = self.tox - player.PosX
-            plrdy = self.toy - player.PosY
-            plrdst = (plrdx**2 + plrdy**2)**0.5
-            if dist > 0:
-                # Direccion
-                dx /= dist
-                dy /= dist
-
-                speed = 90 
-
-                self.move(dx * speed * dt, dy * speed * dt)
-                self.ismoving = True
-                if dx > 0:
-                    self.mirror = False
-                    self.last_dirx = 1
-                elif dx < 0:
-                    self.mirror = True
-                    self.last_dirx = -1
-            else:
-                self.ismoving = False
-            if plrdst < 15:
-                self.is_attacking = True
-            else:
-                self.is_attacking = False
-
-            if dx > 0:
-                self.tox += speed*dt
-            else:
-                self.tox -= speed*dt
-
-            if dy > 0:
-                self.toy += speed*dt
-            else:
-                self.toy -= speed*dt
-
-            
-
-            if self.is_attacking and player.isDamaged == False and plrdst < 15:
-                pygame.mixer.Sound("assets/sounds/blast_impact.wav").play()
-                player.damage(self.Damage)
-                self.remove()
 class Player(pygame.sprite.Sprite):
     PosX = float(0)
     PosY = float(0)
@@ -848,27 +301,6 @@ class Player(pygame.sprite.Sprite):
     deadAnimTimer: float
     def __init__(self,characterfile,Posx=0,Posy=0,animSpeed=1):
         self.Health = 100
-        """
-        ⠀⠀⠀⠀⠀⠀⣀⡠⠄⠒⠠⢄⠀⣀⠤⠒⠂⠤⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠐⠒⠤⡀⢀⡠⠔⠂⠠⢄⣀⠀⠀⠀⠀⠀⠀
-        ⠀⠀⠀⠀⣠⠞⠂⢀⣀⣀⠀⠀⠉⠁⠀⣀⣀⣀⠀⠑⣤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⠋⠀⣀⣀⣀⠀⠈⠉⠀⢀⣀⣀⠀⠈⠲⡀⠀⠀⠀⠀
-        ⠀⠀⠀⣸⡏⠀⣴⢋⠤⢌⠙⠆⠀⢠⠎⢁⠤⠍⢧⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡿⠁⢠⡞⡡⠤⡉⠳⠀⠀⡴⠉⡠⠬⡹⡄⠀⢸⡄⠀⠀⠀
-        ⠀⠀⢀⣽⡁⠀⣿⡀⢀⡘⡄⡇⠀⢸⢢⠇⢀⢢⣺⠀⠀⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣨⣇⠀⢸⣏⠀⡐⢣⢸⠀⠀⡗⡜⢀⠐⣄⣧⠀⢸⣇⠀⠀⠀
-        ⠀⣰⠉⠙⠷⠀⢛⣟⣦⣄⣣⡇⠀⠘⣎⣰⣤⣾⡿⠁⠴⠋⠈⠱⡀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡎⠉⠻⠆⠈⣿⣳⣤⣙⣼⠂⠀⢻⣁⣦⣼⣿⠇⠠⠞⠁⠙⣆⠀
-        ⣺⠁⠀⣠⠒⠶⣄⠉⠓⢚⣣⡠⠤⢤⣈⡓⠛⠋⢠⠖⠲⢤⡀⠀⢷⠀⠀⠀⠀⠀⠀⠀⢐⡟⠀⢀⠔⠲⢦⡈⠑⠛⣋⣡⠤⠤⣄⣙⠚⠛⢁⡴⠒⠦⣄⠀⠨⡆
-        ⣽⠀⢸⠄⠣⡐⢹⠀⡤⠏⢁⢁⢀⠣⢄⠉⢦⡀⢹⡁⠜⡉⣗⠀⢺⡅⡀⠀⠀⠀⠀⠀⢸⡇⠀⡗⠘⢄⢈⡇⢠⠖⠉⡀⣀⠠⠄⡈⠳⣄⠈⣟⠠⢈⢸⠀⠀⣿
-        ⠹⣄⠸⣷⣤⣧⠞⣾⢁⠐⢀⠀⠠⠄⣀⠑⠄⢱⡸⣧⣵⣶⡟⢠⡟⠁⠀⠀⠀⠄⠀⠀⠈⢷⡀⢿⣦⣾⡼⢳⡏⡠⠁⡀⠠⠠⢄⠈⠢⠈⣆⢿⣤⢶⣾⠃⣼⠃
-        ⠀⡸⢷⠈⠉⠉⢸⡟⣆⠀⢂⠌⣁⠒⡈⠢⢈⣾⣧⠈⠉⠉⢴⢏⡀⠀⠁⠐⠈⡀⠀⠀⠀⢆⠿⡆⠉⡉⠁⣾⣳⠀⡀⠆⡑⠄⢂⠙⠄⣱⣿⠀⠉⠉⠡⡾⡅⠀
-        ⠐⡇⠀⠀⠀⠀⠘⣿⡞⣦⣅⣂⣄⣂⣰⣵⣻⣽⠏⠀⠀⠀⠀⢰⡆⠀⠀⠀⠀⠀⠀⠂⠀⢺⠀⠀⠁⠀⠀⢻⣷⢳⣴⣈⣐⣈⣄⣮⣞⣯⡿⠂⠀⠀⠀⠀⣸⠀
-        ⠀⠘⢄⠀⠀⠀⠀⠈⠻⠶⣝⣮⣳⣭⣳⣧⠟⠋⠀⠀⠀⠀⣠⠟⠀⠀⠐⠀⠀⠁⠀⠈⠀⠀⠣⡀⠀⠀⠀⠀⠛⢷⢮⣽⣭⣻⣜⣷⠾⠛⠁⠀⠀⠀⠀⡼⠃⠀
-        ⠀⠀⠈⡗⢠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⡠⢾⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⡆⠀⠀⠀⠀⠀⠈⠀⠂⡀⠀⠈⠀⠀⠀⠀⢀⠴⣟⠁⠀⠀
-        ⠀⠀⠀⢸⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠨⡷⠁⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠢⠀⠀⠀⠈⢻⠇⠀⠀⠀
-        ⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀
-        ⠀⠀⠀⢽⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⡇⠀⠀⠀
-        MaxHealth y MaxStamina son funciones privadas para evitar que se puedan modificar desde fuera de la clase, 
-        ya que el jugador no debería poder aumentar su salud o stamina de forma infinita, si se quisiera implementar 
-        una mecánica de aumento de stats se podría hacer a través de objetos o habilidades
-        que modifiquen estas funciones de forma controlada Por medio de encapsulamiento
-        """
         self.__MaxHealth__ = 100
         self.Stamina = 250
         self.__MaxStamina__ = 250
@@ -1113,6 +545,428 @@ class Axis:
     def __init__(self, horizontal=0, vertical=0):
         self.x = horizontal
         self.y = vertical
+
+# Clase Base del enemigo, Servirá para crear diferentes tipos de enemigos con distintas animaciones y stats
+
+class Enemy(pygame.sprite.Sprite):
+    PosX: float
+    PosY: float
+    animSpeed: float
+    characterfile = str("")
+
+    Enemies = []
+    def __init__(self,characterfile,Posx=float(0),Posy=float(0),animSpeed=1,MaxHealth=100,Damage=10):
+        self.characterfile = characterfile + ".json"
+        self.sheet = AsepriteSheet(self.characterfile)
+        super().__init__()
+        self.anim = self.sheet.get_animation("Idle")
+        self.anim.update(0)
+        self.ismoving = False
+        self.PosX = Posx
+        self.PosY = Posy
+        self.frame = self.anim.current_frame()
+        self.animSpeed = animSpeed
+        self.__MaxHealth__ = MaxHealth
+        self.health = MaxHealth
+        self.Damage = Damage
+        self.switchanime = True
+        self.shade = AsepriteSheet("assets/images/Shade.json")
+        self.height = 0 
+        self.vspeed = 0
+        self.is_attacking = False
+        self.stoppedattacking = True
+        self.last_dirx = 1
+        self.mirror = False
+        self.shadeanim = self.shade.get_animation("Idle", flip_x=self.mirror, loop=True)
+        self.shadeframe = self.shadeanim.current_frame()
+        self.punch_cooldown = 0
+        self.isDead = False
+        self.deadAnimTimer = 0
+        self.isDamaged = False
+        self.isDamagedTimer = 0
+        
+        
+        Enemy.Enemies.append(self)
+    def getMaxHealth(self):
+        return self.__MaxHealth__
+    def move(self,dx,dy):
+        self.PosX += dx
+        self.PosY += dy
+    def damage(self, amount):
+        self.isDamaged = True
+        self.isDamagedTimer = 0.5
+        if self.isDead == False:
+            self.health -= amount
+            if self.health < 0:
+                self.health = 0
+    def process(self):
+
+        raise NotImplementedError("La función process debe ser implementada por cada tipo de enemigo específico.")
+    def died(self):
+
+        raise NotImplementedError("La función died debe ser implementada por cada tipo de enemigo específico.")
+        
+
+class Soildier(Enemy):
+
+    def __init__(self,Posx=0,Posy=0):
+        global jt
+        super().__init__("assets/images/characters/enemy/Soldier",Posx,Posy, 64, 75, 10+jt)
+        self.vspeed = -100
+        self.height = 256
+    def process(self, dt, player: Player):
+        if player.isDead == False:
+            self.punch_cooldown = max(0, self.punch_cooldown - dt)
+            # Seguir Jugador
+            dx = player.PosX - self.PosX
+            dy = player.PosY - self.PosY
+            dist = (dx**2 + dy**2)**0.5
+            if dist > 0:
+                # Direccion
+                dx /= dist
+                dy /= dist
+                speed = 30  # soldier speed
+                self.move(dx * speed * dt, dy * speed * dt)
+                self.ismoving = True
+                if dx > 0:
+                    self.mirror = False
+                    self.last_dirx = 1
+                elif dx < 0:
+                    self.mirror = True
+                    self.last_dirx = -1
+            else:
+                self.ismoving = False
+        else:
+            dist = 256
+        
+        if self.isDamagedTimer > 0:
+            self.isDamagedTimer -= dt
+            self.move(dt*50*self.last_dirx*-1,0)
+        if self.isDamagedTimer <= 0:
+            self.isDamaged = False
+
+        # Detecta si el jugador está lo suficientemente cerca para atacar
+        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
+            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav")
+            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
+            self.is_attacking = True
+            self.ismoving = False
+        
+        # Aniumaciones
+        if self.is_attacking and player.isDamaged == False:
+            if self.anim.finished:
+                # Haz daño
+                if abs(self.height - player.height) <= 20:
+                    if player.is_Attacking  == False:
+                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
+                        player.damage(self.Damage)
+                self.is_attacking = False
+                self.switchanime = True
+                self.is_attacking = False
+                self.punch_cooldown = 3.0
+        elif self.ismoving:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
+                self.switchanime = False
+        else:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
+                self.switchanime = False
+        
+        # Gravedad
+        self.vspeed -= 9.81 * 10 * dt
+        self.height += self.vspeed * dt
+        if self.height < 0:
+            self.height = 0
+            self.vspeed = 0    
+
+class Boss(Enemy):
+    def __init__(self,bossSheet,Posx=0,Posy=0,Health=255,Damage=25):
+
+        super().__init__(bossSheet,Posx,Posy, 64, Health, Damage)
+    @abstractmethod
+    def BossProcess(self, dt, player: Player):
+        pass
+    @abstractmethod
+    def BossProcessAlt(self, dt, player: Player):
+        pass
+    @abstractmethod
+    def OnDefeat(self, dt, player: Player):
+        pass
+
+class Car(Enemy):
+    def __init__(self,Posx=0,Posy=0,Health=pow(2,16),Damage=50):
+        self.moveVertial = True
+        self.CDTIMER = 0
+        super().__init__("assets/images/characters/enemy/spear",Posx,Posy, 64, Health, Damage)
+    def process(self, dt, player: Player):
+        self.is_attacking = True
+        
+        if player.isDead == False:
+            self.punch_cooldown = max(0, self.punch_cooldown - dt)
+            # Seguir Jugador
+            dx = player.PosX - self.PosX
+            dy = player.PosY - self.PosY
+            dist = (dx**2 + dy**2)**0.5
+        else:
+            dist = 256
+
+        
+        self.move(0,150*dt)
+        if self.switchanime == True:
+            self.anim = self.sheet.get_animation("Idle", flip_x=True)
+            self.switchanime = False
+        if(self.PosY >240):
+            Enemy.Enemies.remove(self)
+        
+        if self.is_attacking and player.isDamaged == False and self.CDTIMER < 1 and dist <= 25 and self.height == player.height:
+            # Haz daño
+            if abs(self.height - player.height) <= 1:
+                if player.is_Attacking  == False:
+                    pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
+                    player.damage(self.Damage)
+                    self.CDTIMER = 5
+        if self.CDTIMER > 0:
+            self.CDTIMER -= dt
+
+class Exterminator(Boss):
+    
+    
+
+    def __init__(self,PosX,PosY,height):
+        self.mechaDialoguedead = True
+        self.isCharging = False
+        self.chargeTimer = 0
+        self.ischargingtimer = 0
+        self.chargeCoolDown = 10
+        self.mechaDialoguedeadCd = 0
+        self.jumpTimer = 12
+        pygame.mixer.Sound("assets/sounds/mch_crush.wav").play()
+        super().__init__("assets/images/characters/enemy/metallix",PosX,PosY,2560,50)
+    def BossProcess(self, dt, player: Player):
+        if self.jumpTimer > 0:
+            self.jumpTimer -= dt 
+        if self.jumpTimer <= 0:
+            self.vspeed += 150
+            pygame.mixer.Sound("assets/sounds/mch_power.wav").play()
+            pygame.mixer.Sound("assets/sounds/mch_shoot.wav").play()
+            for _ in range(3):
+                blst = Projectile(self.PosX,self.PosY,player.PosX + random.randint(-10,10),player.PosY + random.randint(-10,10))
+                Enemy.Enemies.append(blst)
+            self.jumpTimer = 12
+        if self.punch_cooldown > 0:
+            self.punch_cooldown = max(0, self.punch_cooldown - dt)
+        if player.isDead == False:
+            # Seguir Jugador
+            dx = player.PosX - self.PosX
+            dy = player.PosY - self.PosY
+            dist = (dx**2 + dy**2)**0.5
+            if dist > 0:
+                # Direccion
+                dx /= dist
+                dy /= dist
+                if self.isCharging ==True:
+                    speed = 90  # soldier speed
+                    if self.switchanime == True:
+                        self.anim = self.sheet.get_animation("Charge Foward", flip_x=self.mirror, loop=False)
+                        pygame.mixer.Sound("assets/sounds/mch_die.wav").play()
+                        self.switchanime = False
+                    # self.is_attacking = True
+                else:
+                    speed = 30
+                self.move(dx * speed * dt, dy * speed * dt)
+                self.ismoving = True
+                if dx > 0:
+                    self.mirror = False
+                    self.last_dirx = 1
+                elif dx < 0:
+                    self.mirror = True
+                    self.last_dirx = -1
+            else:
+                self.ismoving = False
+        else:
+            dist = 256
+        if player.isDead and self.mechaDialoguedeadCd <= 0:
+            mt = random.randint(1,2)
+            if mt == 1:
+                pygame.mixer.Sound("assets/sounds/mch_laugh1.wav").play()
+            if mt == 2:
+                pygame.mixer.Sound("assets/sounds/mch_best.wav").play()
+            self.mechaDialoguedeadCd = 6
+
+            
+        if self.mechaDialoguedeadCd > 0:
+            self.mechaDialoguedeadCd -= dt
+        if self.chargeCoolDown > 0:
+            self.Damage = 37
+            self.chargeCoolDown -= dt
+        if self.chargeCoolDown <= 0:
+            self.isCharging = True
+            self.Damage = 80
+            self.chargeTimer += dt
+        if self.chargeTimer >= 5:
+            self.isCharging = False
+            self.chargeCoolDown = 10
+            self.chargeTimer = 0
+            self.switchanime = True
+        
+        if self.isDamagedTimer > 0:
+            self.isDamagedTimer -= dt
+            self.move(dt*150*self.last_dirx*-1,0)
+        if self.isDamagedTimer <= 0:
+            self.isDamaged = False
+
+        # Detecta si el jugador está lo suficientemente cerca para atacar
+        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
+            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav").play()
+            pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
+            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
+            self.animSpeed = 250
+            self.is_attacking = True
+            self.ismoving = False
+        
+        # Aniumaciones
+        if self.is_attacking and player.isDamaged == False:
+            if self.anim.finished and self.isCharging == False:
+                # Haz daño
+                if abs(self.height - player.height) <= 20:
+                    if player.is_Attacking  == False:
+                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
+                        player.damage(self.Damage)
+                self.is_attacking = False
+                self.switchanime = True
+                self.is_attacking = False
+                self.punch_cooldown = 1.5
+        elif self.ismoving:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
+                self.animSpeed = 120
+                self.switchanime = False
+        else:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
+                self.animSpeed = 120
+                self.switchanime = False
+        
+        # Gravedad
+        self.vspeed -= 9.81 * 10 * dt
+        self.height += self.vspeed * dt
+        if self.height < 0:
+            self.height = 0
+            self.vspeed = 0    
+
+        # Detecta si el jugador está lo suficientemente cerca para atacar
+        if dist < 50 and not self.is_attacking and self.punch_cooldown <= 0 and player.isDamaged == False and self.isDamaged == False:  # Distancia de ataque
+            pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
+            pygame.mixer.Sound("assets/sounds/swing_punch_h.wav").play()
+            self.anim = self.sheet.get_animation("Punch", flip_x=self.mirror, loop=False)
+            self.animSpeed = 120
+            self.is_attacking = True
+            self.ismoving = False
+        if self.isCharging == True and self.isDamaged == False and self.punch_cooldown <= 0 and dist < 50 and player.isDamaged == False and self.isDamaged == False:
+
+            self.is_attacking = True
+            self.punch_cooldown = 3
+        
+        # Aniumaciones
+        if self.is_attacking and player.isDamaged == False:
+            if self.anim.finished:
+                # Haz daño
+                if abs(self.height - player.height) <= 20:
+                    if player.is_Attacking  == False:
+                        pygame.mixer.Sound("assets/sounds/hit_punch_l.wav").play()
+                        player.damage(self.Damage)
+                self.is_attacking = False
+                self.switchanime = True
+                self.is_attacking = False
+                self.punch_cooldown = 1.5
+        elif self.ismoving:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Walk", flip_x=self.mirror)
+                self.switchanime = False
+        
+        else:
+            if self.switchanime:
+                self.anim = self.sheet.get_animation("Idle", flip_x=self.mirror)
+                self.switchanime = False
+        
+        # Gravedad
+        self.vspeed -= 9.81 * 10 * dt
+        self.height += self.vspeed * dt
+        if self.height < 0:
+            self.height = 0
+            self.vspeed = 0    
+        return super().BossProcess(dt, player)
+    def BossProcessAlt(self, dt, player: Player):
+        return super().BossProcessAlt(dt, player)
+    def process(self, dt, player: Player):
+        
+        self.BossProcess(dt, player)
+    def damage(self, amount):
+        
+        rnd = random.randint(1,3)
+        if rnd == 1:
+            pygame.mixer.Sound("assets/sounds/mch_ouch1.wav").play()
+        if rnd == 2:
+            pygame.mixer.Sound("assets/sounds/mch_ouch2.wav").play()
+        if rnd == 3:
+            pygame.mixer.Sound("assets/sounds/mch_ouch3.wav").play() 
+        # pygame.mixer.Sound("assets/sounds/mch_swign.wav").play()
+        return super().damage(amount)
+
+class Projectile(Enemy):
+    def __init__(self,PosX,PosY,ToX,ToY):
+        self.tox = ToX
+        self.toy = ToY
+        super().__init__("assets/images/characters/enemy/projectile",PosX,PosY,64,pow(2,16),25)
+    def process(self, dt, player: Player):    
+         # Seguir Jugador
+            
+            dx = self.tox - self.PosX
+            dy = self.toy - self.PosY
+            dist = (dx**2 + dy**2)**0.5
+            plrdx = self.tox - player.PosX
+            plrdy = self.toy - player.PosY
+            plrdst = (plrdx**2 + plrdy**2)**0.5
+            if dist > 0:
+                # Direccion
+                dx /= dist
+                dy /= dist
+
+                speed = 90 
+
+                self.move(dx * speed * dt, dy * speed * dt)
+                self.ismoving = True
+                if dx > 0:
+                    self.mirror = False
+                    self.last_dirx = 1
+                elif dx < 0:
+                    self.mirror = True
+                    self.last_dirx = -1
+            else:
+                self.ismoving = False
+            if plrdst < 15:
+                self.is_attacking = True
+            else:
+                self.is_attacking = False
+
+            if dx > 0:
+                self.tox += speed*dt
+            else:
+                self.tox -= speed*dt
+
+            if dy > 0:
+                self.toy += speed*dt
+            else:
+                self.toy -= speed*dt
+
+            
+
+            if self.is_attacking and player.isDamaged == False and plrdst < 15:
+                pygame.mixer.Sound("assets/sounds/blast_impact.wav").play()
+                player.damage(self.Damage)
+                self.remove()
+
 TARGET_FPS = chosen_refresh if chosen_refresh else 60
 '''
 ANIMACIONES DE MARCUS:
@@ -1166,7 +1020,7 @@ while running:
 
     
     
-    keysp = pygame.key.get_just_pressed()
+    keysp = pygame.key.get_pressed()
     if keysp[pygame.K_F3]:
         print("DEBUG ENABLED")
         debug = not debug
